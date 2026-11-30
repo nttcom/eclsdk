@@ -386,7 +386,7 @@ class Proxy(proxy2.BaseProxy):
                        server or a :class:`~ecl.compute.v2.server.Server`
                        instance that the action belongs to.
         :returns: Server Action object
-            :class:`~ecl.compute.v2.server_action.ServerAction`.
+            :class:`~ecl.compute.v2.server_action.ServerAction`
         :raises: :class:`~ecl.exceptions.ResourceNotFound`
                  when no resource can be found.
         """
@@ -823,26 +823,38 @@ class Proxy(proxy2.BaseProxy):
     def inplace_upgrades(self, server):
         """Retrieve a list of inplace upgrades
 
-            * id: A ID for the inplace upgrade .
-            * instance_id: A ID of the server instance.
+        :param server: The server can be either the ID of a server or a
+                       :class:`~ecl.compute.v2.server.Server`.
+        :returns: A list of
+            :class:`~ecl.compute.v2.inplace_upgrade.InplaceUpgrade`,
+            which has the following attributes:
+
+            * id: An ID for the inplace upgrade.
+            * instance_id: An ID of the server instance.
             * status: Value of the status of the inplace upgrade.
-            * src_os: Name of the Source OS as a string.
+            * src_os: Name of the source OS as a string.
             * dst_os: Name of the destination OS as a string.
             * created_at: Specifies the creation time of the inplace upgrade.
-            * upgrade_at: Specifies the time when the inplace upgrade was last completed.
+            * upgrade_at: Specifies the time when the inplace upgrade
+              was last completed.
             * updated_at: Specifies the update time of the inplace upgrade.
-        :returns: A list of :class:`~ecl.compute.v2.inplace_upgrade.InplaceUpgrade`
         """
         server_id = resource2.Resource._get_id(server)
         return list(self._list(_inplace.InplaceUpgrade, paginated=False, server_id=server_id))
 
     def validate_inplace_upgrade(self, server):
-        """Get validation results for in-place upgrades on a specific server instance.
+        """Get validation results for in-place upgrades on a server instance.
 
-            * instance_id: A ID of the server instance.
+        :param server: The server can be either the ID of a server or a
+                       :class:`~ecl.compute.v2.server.Server`.
+        :returns: One
+            :class:`~ecl.compute.v2.inplace_upgrade_validation.InplaceUpgradeValidation`,
+            which has the following attributes:
+
+            * instance_id: An ID of the server instance.
             * validation: The result of the validation.
-            * upgradable_targets: The target OS to which the instance can be upgraded.
-        :returns: :class:`~ecl.compute.v2.inplace_upgrade_validation.InplaceUpgradeValidation`
+            * upgradable_targets: The target OS to which the instance
+              can be upgraded.
         """
         server_id = resource2.Resource._get_id(server)
         return self._get(_inplace_validation.InplaceUpgradeValidation, server_id=server_id)

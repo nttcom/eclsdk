@@ -15,7 +15,9 @@ import testtools
 from ecl.compute.v2 import inplace_upgrade
 
 IDENTIFIER = 'IDENTIFIER'
+SERVER_ID = 'ea5a4499-c71d-4af9-b58a-30a7bcf0a898'
 EXAMPLE = {
+    'server_id': SERVER_ID,
     'id': IDENTIFIER,
     'instance_id': 'ea5a4499-c71d-4af9-b58a-30a7bcf0a898',
     'status': 'Finished',
@@ -31,7 +33,6 @@ class TestInplaceUpgrade(testtools.TestCase):
 
     def test_basic(self):
         sot = inplace_upgrade.InplaceUpgrade()
-        self.assertEqual('inplace_upgrade', sot.resource_key)
         self.assertEqual('inplace_upgrades', sot.resources_key)
         self.assertEqual('/servers/%(server_id)s/inplace_upgrades',
                          sot.base_path)
@@ -44,6 +45,7 @@ class TestInplaceUpgrade(testtools.TestCase):
 
     def test_make_it(self):
         sot = inplace_upgrade.InplaceUpgrade(**EXAMPLE)
+        self.assertEqual(EXAMPLE['server_id'], sot.server_id)
         self.assertEqual(EXAMPLE['id'], sot.id)
         self.assertEqual(EXAMPLE['instance_id'], sot.instance_id)
         self.assertEqual(EXAMPLE['status'], sot.status)

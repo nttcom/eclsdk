@@ -5,7 +5,6 @@ from ecl import resource2
 
 
 class InplaceUpgrade(resource2.Resource):
-    resource_key = 'inplace_upgrade'
     resources_key = 'inplace_upgrades'
     base_path = '/servers/%(server_id)s/inplace_upgrades'
     service = compute_service.ComputeService()
@@ -17,6 +16,7 @@ class InplaceUpgrade(resource2.Resource):
     allow_list = True
     allow_update = False
 
+    server_id = resource2.URI("server_id")
     id = resource2.Body("id")
     instance_id = resource2.Body("instance_id")
     status = resource2.Body("status")

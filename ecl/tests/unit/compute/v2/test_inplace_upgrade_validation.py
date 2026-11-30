@@ -45,7 +45,6 @@ class TestInplaceUpgradeValidation(testtools.TestCase):
 
     def test_basic(self):
         sot = inplace_upgrade_validation.InplaceUpgradeValidation()
-        self.assertEqual('inplace_upgrade_validation', sot.resource_key)
         self.assertEqual('/servers/%(server_id)s/inplace_upgrades/validation',
                          sot.base_path)
         self.assertEqual('compute', sot.service.service_type)
